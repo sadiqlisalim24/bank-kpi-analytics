@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.pytest_cache/
+.ipynb_checkpoints/
+data/raw/*
+!data/raw/.gitkeep
+!data/raw/fx_rates_cbar.csv
+reports/output/*
+!reports/output/.gitkeep
+!reports/output/sample_monthly_report_2026-10.xlsx

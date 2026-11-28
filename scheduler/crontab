@@ -1,0 +1,10 @@
+# Install with: crontab scheduler/crontab   (adjust PROJECT path)
+PROJECT=/opt/bank-kpi-analytics
+# Nightly ETL + data quality checks at 02:00
+0 2 * * *   cd $PROJECT && .venv/bin/python -m etl.run_etl >> logs/etl.log 2>&1
+# Daily report at 07:00
+0 7 * * *   cd $PROJECT && .venv/bin/python -m reports.generate_report --period daily --as-of $(date -d yesterday +\%F)
+# Weekly report every Monday at 07:30
+30 7 * * 1  cd $PROJECT && .venv/bin/python -m reports.generate_report --period weekly --as-of $(date -d "last sunday" +\%F)
+# Monthly report on the 1st at 08:00
+0 8 1 * *   cd $PROJECT && .venv/bin/python -m reports.generate_report --period monthly --as-of $(date -d "yesterday" +\%F)
